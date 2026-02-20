@@ -10,10 +10,10 @@ type Port interface {
 }
 
 type Request struct {
-	ID          string
-	Name        *string
-	Description *string
-	SalePrice   *float64
-	Price       *float64
-	UpdatedAt   time.Time
+	ID          string    `gorm:"-"`
+	Name        *string   `gorm:"column:name"`
+	Description *string   `gorm:"column:description"`
+	SalePrice   *float64  `gorm:"column:sale_price"`
+	Price       *float64  `gorm:"column:price"`
+	UpdatedAt   time.Time `gorm:"column:updated_at"`
 }

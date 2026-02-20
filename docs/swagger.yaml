@@ -1,0 +1,139 @@
+basePath: /
+definitions:
+  handler.CreateProductData:
+    properties:
+      data1:
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+      data2:
+        example: Product A
+        type: string
+    type: object
+  handler.CreateProductRequest:
+    properties:
+      description:
+        example: A great product
+        type: string
+      name:
+        example: Product A
+        type: string
+      price:
+        example: 39.99
+        type: number
+      sale_price:
+        example: 29.99
+        type: number
+    type: object
+  handler.CreateProductResponse:
+    properties:
+      data:
+        $ref: '#/definitions/handler.CreateProductData'
+      error_code:
+        example: ""
+        type: string
+      successful:
+        example: true
+        type: boolean
+    type: object
+  handler.PatchProductRequest:
+    properties:
+      description:
+        example: Updated description
+        type: string
+      name:
+        example: Updated Name
+        type: string
+      price:
+        example: 39.99
+        type: number
+      sale_price:
+        example: 29.99
+        type: number
+    type: object
+  handler.PatchProductResponse:
+    properties:
+      error_code:
+        example: ""
+        type: string
+      successful:
+        example: true
+        type: boolean
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: API for creating and updating products
+  title: Product API
+  version: "1.0"
+paths:
+  /product:
+    post:
+      consumes:
+      - application/json
+      description: Create a new product with the provided details
+      parameters:
+      - description: Product creation request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handler.CreateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/handler.CreateProductResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.CreateProductResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.CreateProductResponse'
+      summary: Create a new product
+      tags:
+      - products
+  /product/{id}:
+    patch:
+      consumes:
+      - application/json
+      description: Update specific fields of an existing product. Only provided fields
+        will be updated.
+      parameters:
+      - description: Product ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Fields to update (all optional)
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handler.PatchProductRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.PatchProductResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.PatchProductResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.PatchProductResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.PatchProductResponse'
+      summary: Patch an existing product
+      tags:
+      - products
+swagger: "2.0"
